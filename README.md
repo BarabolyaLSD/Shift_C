@@ -18,6 +18,8 @@ Open `index.html` in a browser — no build step, no server. Data stays in your 
 
 ```
 index.html            page skeleton
+manifest.webmanifest  PWA manifest
+icons/                PWA app icons
 css/style.css         base styles (CSS variables)
 css/themes.css        colour themes, styles, side menu
 js/i18n.js            tiny DOM-level i18n engine

@@ -248,5 +248,7 @@ I18N.add('pl',{
  "У цьому місяці, zł": "W tym miesiącu, zł",
  "кожного місяця": "w każdym miesiącu",
  "лише у вибрані місяці": "tylko w wybranych miesiącach",
- "премія": "premia"
+ "премія": "premia",
+ "Премії та одноразові виплати": "Premie i wypłaty jednorazowe",
+ "Премій ще немає": "Brak premii"
 });

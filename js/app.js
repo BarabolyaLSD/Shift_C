@@ -101,13 +101,14 @@ function renderPal(){const B=st.shifts.map(s=>[s.id,s.k,s.c,s.n]).concat([['OFF'
 
 /* підсумки */
 function renderSum(){const{y,m}=V,P=payout(y,m),M=P.M,q=Math.floor(m/3);
- const A=(f,t)=>{const R={};for(let i=f;i<=t;i++)calcMonth(y,i).lines.forEach(l=>{const o=R[l.id]||(R[l.id]={d:0,h:0,a:0,n:l.n,p:l.p});o.d+=l.d;o.h+=l.h;o.a+=l.a});return R};
+ const A=(f,t)=>{const R={};for(let i=f;i<=t;i++)calcMonth(y,i).lines.forEach(l=>{const o=R[l.id]||(R[l.id]={d:0,h:0,a:0,n:l.n,p:l.p,ms:[]});o.d+=l.d;o.h+=l.h;o.a+=l.a;if(l.a)o.ms.push(i)});return R};
  const MO=A(m,m),QU=A(q*3,q*3+2),YR=A(0,11);
  const cell=o=>o&&(o.a||o.h)?`${H(o.h)} год · ${o.d} дн<br><b>${F(o.a)} zł</b>`:'<span class="tag">—</span>';
  const sum=R=>Object.values(R).reduce((x,o)=>x+o.a,0);
  const rows=M.lines.map(l=>({id:l.id,n:l.n,p:l.p}));Object.keys(YR).forEach(id=>{if(!rows.some(r=>r.id===id))rows.push({id,n:YR[id].n,p:YR[id].p})});
+ const rws=rows.filter(r=>!r.id.startsWith('b:')||(YR[r.id]&&Math.abs(YR[r.id].a)>0.0001));
  let h=`<div class="row" style="margin:0 0 6px"><button class="sm" id="bnb2">🎁 Премії та додатки за місяць</button></div><div class="card sc"><b>Підрахунок по категоріях</b><table><tr><th>Категорія</th><th class="n">${MN[m]}</th><th class="n">Квартал ${q+1}</th><th class="n">Рік ${y}</th></tr>`+
- rows.map(l=>`<tr><td>${esc(l.n)}<br><span class="tag">виплата: ${PAY[l.p]}</span></td><td class="n">${cell(MO[l.id])}</td><td class="n">${cell(QU[l.id])}</td><td class="n">${cell(YR[l.id])}</td></tr>`).join('')+
+ rws.map(l=>`<tr><td>${esc(l.n)}<br><span class="tag">виплата: ${PAY[l.p]}</span>${l.id.startsWith('b:')?'<br>'+(YR[l.id].ms||[]).map(i=>`<button class="sm" data-bm="${i}">✎ ${MN[i]}</button>`).join(' '):''}</td><td class="n">${cell(MO[l.id])}</td><td class="n">${cell(QU[l.id])}</td><td class="n">${cell(YR[l.id])}</td></tr>`).join('')+
  `<tr class="t"><td>Разом нараховано</td><td class="n">${F(sum(MO))} zł</td><td class="n">${F(sum(QU))} zł</td><td class="n">${F(sum(YR))} zł</td></tr></table></div>`;
  const nm=id=>(M.lines.find(l=>l.id===id)||{}).n||P.qn[id]||id,s2=o=>Object.values(o).reduce((a,b)=>a+b,0);
  h+=`<div class="card sc"><b>Виплата за ${MN[m]}</b><table>
@@ -131,13 +132,18 @@ function renderSet(){const c=st,inp=(p,v,ty,ex)=>`<input data-p="${p}" type="${t
  h+=`<h3>Ставки й надбавки</h3><div class="sc"><table><tr><th>Параметр</th><th>Значення</th><th>Спосіб підрахунку</th><th>Виплата</th></tr>`+CK.map(k=>{const q=c.cat[k],ab=k==='vac'||k==='sick';return`<tr><td>${CL[k]}</td><td>${inp('cat.'+k+'.v',q.v)}</td><td>${sel('cat.'+k+'.m',q.m,ab?MODE.abs:MODE.prem)}</td><td>${sel('cat.'+k+'.p',q.p,PAY)}</td></tr>`}).join('')+`</table></div>`;
  h+=`<h3>Типи змін</h3><div class="sc"><table><tr><th>Код</th><th>Назва</th><th>Колір</th><th>Початок</th><th>Кінець</th><th>Перерва, хв</th><th></th></tr>`+c.shifts.map((s,i)=>`<tr><td>${inp('shifts.'+i+'.k',s.k,'text','maxlength="3" style="min-width:44px"')}</td><td>${inp('shifts.'+i+'.n',s.n,'text','')}</td><td>${inp('shifts.'+i+'.c',s.c,'color','')}</td><td>${inp('shifts.'+i+'.s',s.s,'time','')}</td><td>${inp('shifts.'+i+'.e',s.e,'time','')}</td><td>${inp('shifts.'+i+'.b',s.b,'number','step="5"')}</td><td><button data-del="shifts.${i}">✕</button></td></tr>`).join('')+`</table></div><button class="sm" data-add="shifts">+ тип зміни</button>`;
  h+=`<h3>Додатки до зарплати</h3><div class="sc"><table><tr><th>Назва</th><th>Спосіб</th><th>Сума, zł</th><th>Діє</th><th>Виплата</th><th></th></tr>`+c.allow.map((a,i)=>`<tr><td>${inp('allow.'+i+'.n',a.n,'text','')}</td><td>${sel('allow.'+i+'.m',a.m,{month:'за місяць',day:'за відпрацьований день',hour:'за відпрацьовану годину'})}</td><td>${inp('allow.'+i+'.v',a.v)}</td><td>${sel('allow.'+i+'.sc',a.sc||'all',{all:'кожного місяця',sel:'лише у вибрані місяці'})}</td><td>${sel('allow.'+i+'.p',a.p||'m',PAY)}</td><td><button data-del="allow.${i}">✕</button></td></tr>`).join('')+`</table></div><button class="sm" data-add="allow">+ додаток</button><p class="tag">Суму додатка чи премії за конкретний місяць вказуйте у вікні «🎁 Премії та додатки» над календарем.</p>`;
+ h+=`<h3>Премії та одноразові виплати</h3>`+bonusRows(inp,sel);
  h+=`<h3>Відрахування</h3><div class="sc"><table><tr><th>Назва</th><th>Спосіб</th><th>Значення</th><th></th></tr>`+c.ded.map((a,i)=>`<tr><td>${inp('ded.'+i+'.n',a.n,'text','')}</td><td>${sel('ded.'+i+'.m',a.m,{'%':'% від брутто','zł':'фіксована сума, zł'})}</td><td>${inp('ded.'+i+'.v',a.v)}</td><td><button data-del="ded.${i}">✕</button></td></tr>`).join('')+`</table></div><button class="sm" data-add="ded">+ відрахування</button>`;
  h+=`<h3>Свята</h3><div class="g"><label>Дати (ММ-ДД через кому)${inp('hol',c.hol,'text','')}</label><label><span><input data-p="easter" type="checkbox"${c.easter?' checked':''} style="width:auto"> Великдень, Зелені свята, Boże Ciało (PL)</span></label></div><p class="tag">Свято можна також позначити вручну для будь-якого дня (✎).</p>`;
  $('set').innerHTML=h}
+function bonusRows(inp,sel){const e=[];Object.keys(st.bonus).sort().forEach(k=>st.bonus[k].forEach((b,i)=>e.push([k,i,b])));
+ return `<div class="sc"><table>${e.length?'<tr><th>Місяць</th><th>Назва</th><th>Сума, zł</th><th>Виплата</th><th></th></tr>':''}${e.map(([k,i,b])=>`<tr><td>${esc(MN[+k.slice(5)-1])} ${esc(k.slice(0,4))}</td><td>${inp('bonus.'+k+'.'+i+'.n',b.n,'text','')}</td><td>${inp('bonus.'+k+'.'+i+'.v',b.v)}</td><td>${sel('bonus.'+k+'.'+i+'.p',b.p||'m',PAY)}</td><td><button data-bdel="${k}.${i}">✕</button></td></tr>`).join('')}</table></div>${e.length?'':'<span class="tag">Премій ще немає.</span>'}<div class="row"><select id="bsm">${MN.map((n,i)=>`<option value="${i}"${i===V.m?' selected':''}>${n}</option>`).join('')}</select><input id="bsy" type="number" value="${V.y}" style="width:90px"><button class="sm" data-badd="1">+ премія</button></div>`}
 function openSet(first){$('mh').textContent=first?'Початкове налаштування':'Налаштування';$('sv').textContent=first?'Зберегти й почати':'Готово';renderSet();$('mo').hidden=false}
 $('set').oninput=e=>{const t=e.target,p=t.dataset.p;if(!p)return;const a=p.split('.'),l=a.pop();let o=st;a.forEach(k=>o=o[k]);
  o[l]=t.type==='checkbox'?(t.checked?1:0):typeof o[l]==='number'?(parseFloat(t.value)||0):t.value;save();refresh()};
 $('set').onclick=e=>{const t=e.target,A=t.dataset.add,D=t.dataset.del,X=t.dataset.act;
+ if(t.dataset.bdel){const[k,i]=t.dataset.bdel.split('.');st.bonus[k].splice(+i,1);if(!st.bonus[k].length)delete st.bonus[k];save();renderSet();refresh();return}
+ if(t.dataset.badd){const mk=(parseInt($('bsy').value)||V.y)+'-'+pad(+$('bsm').value+1);(st.bonus[mk]=st.bonus[mk]||[]).push({n:'Премія',v:0,p:'m'});save();renderSet();refresh();return}
  if(X==='dup'){const c=JSON.parse(JSON.stringify(st));c.id='p'+Date.now().toString(36);c.name=st.name+' (копія)';c.days={};c.col=PC[Object.keys(ALL.profs).length%PC.length];ALL.profs[c.id]=c;swp(c.id);return}
  if(X==='delp'){if(!confirm('Видалити профіль «'+st.name+'» разом з його даними?'))return;const id=st.id;delete ALL.profs[id];ALL.show=ALL.show.filter(x=>x!==id);swp(Object.keys(ALL.profs)[0]);return}
  if(A){st[A].push(A==='shifts'?{id:'S'+Date.now().toString(36),k:'Н',n:'Нова зміна',c:'#f59e0b',s:'22:00',e:'06:00',b:0}:A==='allow'?{n:'Додаток',m:'month',v:0,p:'m',sc:'all'}:{n:'Відрахування',m:'%',v:0});save();renderSet();refresh()}
@@ -261,7 +267,9 @@ $('bn').onclick=e=>{const t=e.target,mk=bnKey();
  if(t.dataset.ar!==undefined){const a=st.allow[+t.dataset.ar];if(a.ov)delete a.ov[mk];save();renderBn();refresh();return}
  if(t.dataset.bd!==undefined){st.bonus[mk].splice(+t.dataset.bd,1);if(!st.bonus[mk].length)delete st.bonus[mk];save();renderBn();refresh();return}
  if(t.id==='bnadd'){(st.bonus[mk]=st.bonus[mk]||[]).push({n:'Премія',v:0,p:'m'});save();renderBn();refresh()}};
-$('bnx').onclick=()=>$('bn').hidden=true;$('bnb').onclick=openBn;
+function closeBn(){Object.keys(st.bonus).forEach(k=>{st.bonus[k]=st.bonus[k].filter(b=>+b.v);if(!st.bonus[k].length)delete st.bonus[k]});save();$('bn').hidden=true;refresh()}
+$('bnx').onclick=closeBn;$('bnb').onclick=openBn;
+$('sumc').onclick=e=>{const b=e.target.closest('[data-bm]');if(!b)return;V.m=+b.dataset.bm;refresh();openBn()};
 
 /* ===== Вигляд: тема, стиль, акцент, мова, меню ===== */
 const UIK='wcal3_ui';
@@ -283,7 +291,7 @@ function renderUi(){
 function openDr(o){$('drawer').hidden=!o;$('drbg').hidden=!o;if(o){renderUi();dMark()}}
 function dMark(){document.querySelectorAll('.dri[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===V.tab))}
 $('mnb').onclick=()=>openDr(true);$('drx').onclick=$('drbg').onclick=()=>openDr(false);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){openDr(false);['ed','bm','ab','bn'].forEach(i=>$(i).hidden=true);if(st.setup)$('mo').hidden=true}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){openDr(false);if(!$('bn').hidden)closeBn();['ed','bm','ab'].forEach(i=>$(i).hidden=true);if(st.setup)$('mo').hidden=true}});
 $('drawer').onclick=e=>{const t=e.target.closest('button');if(!t)return;
  if(t.dataset.th){UI.theme=t.dataset.th;applyUi();renderUi();return}
  if(t.dataset.st){UI.style=t.dataset.st;applyUi();renderUi();return}

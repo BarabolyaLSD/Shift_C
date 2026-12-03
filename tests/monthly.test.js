@@ -36,6 +36,22 @@ const near = (a, b) => Math.abs(a - b) < 0.01;
   // remove bonus
   ev('V.m=10;refresh()'); $('bnb2').click(); $('bnB').querySelector('[data-bd="0"]').click();
   ok(!ev('"2026-11" in st.bonus') && !line(2026, 10, 'b:Annual bonus'), 'bonus deleted');
+  // empty (0) bonus rows: hidden in the summary and removed when the window is closed
+  $('bnb').click(); $('bnadd').click(); ev('refresh()'); d.querySelector('.tabs button[data-t="sum"]').click();
+  ok(!/Премія|Bonus\b/.test($('sumc').textContent.replace('Annual bonus','')) && !$('sumc').querySelector('[data-bm]'), 'zero-amount bonus row is not shown in the summary');
+  $('bnx').click(); ok(!ev('"2026-11" in st.bonus'), 'closing the window removes empty bonus rows');
+  // bonuses are listed and editable in Settings
+  ev('st.bonus["2026-11"]=[{n:"Prize",v:300,p:"m"}];refresh()'); $('gear').click();
+  const sv = (p, v) => { const i = $('set').querySelector(`[data-p="${p}"]`); i.value = v; fire(i, 'input'); };
+  ok(/Prize/.test($('set').innerHTML) || !!$('set').querySelector('[data-p="bonus.2026-11.0.n"]'), 'settings list all bonuses by month');
+  sv('bonus.2026-11.0.v', '450'); ok(near(line(2026, 10, 'b:Prize').a, 450), 'bonus amount edited in settings');
+  $('set').querySelector('[data-bdel="2026-11.0"]').click(); ok(!ev('"2026-11" in st.bonus'), 'bonus deleted from settings');
+  $('bsm').value = '9'; $('bsy').value = '2026'; $('set').querySelector('[data-badd]').click();
+  ok(ev('st.bonus["2026-10"].length') === 1 && !!$('set').querySelector('[data-p="bonus.2026-10.0.v"]'), 'bonus added for a chosen month from settings'); sv('bonus.2026-10.0.v', '120'); sv('bonus.2026-10.0.n', 'Gift'); $('sv').click();
+  d.querySelector('.tabs button[data-t="sum"]').click(); ok(/Gift/.test($('sumc').textContent), 'non-zero bonus appears in summary');
+  const eb = $('sumc').querySelector('[data-bm]'); ok(!!eb, 'summary row has an edit button per month'); eb.click();
+  ok(!$('bn').hidden && ev('V.m') === 9 && !!$('bnB').querySelector('[data-bf="0.n"]'), 'edit button opens the month window for that bonus'); $('bnx').click();
+  ev('st.bonus={}');
   // overrides and bonuses survive backup export/import
   ev('st.bonus["2026-10"]=[{n:"Prize",v:300,p:"m"}];st.allow[1].ov={"2026-11":250}');
   const full = JSON.stringify(ev('mkBackup("profile")')); ev('st.bonus={};st.allow[1].ov={}');
