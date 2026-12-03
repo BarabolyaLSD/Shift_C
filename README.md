@@ -8,6 +8,7 @@ Open `index.html` in a browser — no build step, no server. Data stays in your 
 
 - **Shift calendar** (MyShiftPlanner-style): pick a shift "brush" at the bottom and tap days; ✎ mode edits one day (shift, extra hours, manual holiday).
 - **Flexible pay rules** per category: base shifts, overtime, night hours (22:00–06:00 by default), Saturday, Sunday, holidays, vacation, sick leave, plus custom allowances (laundry, transport …). Each rule has a value, a calculation mode (`rate + %`, `+ fixed per hour`, `+ fixed per day`) and a payout period (monthly or every 3 months).
+- **Allowances and bonuses per month**: an allowance can apply every month or only in chosen months, any month can override it (including 0), and one-off bonuses can be added to a specific month (🎁 button above the calendar).
 - **Per-category accounting** for the month, the quarter and the year; payout month with deferred quarterly premiums; simple deductions (percent or fixed).
 - **Profiles**: independent settings and calendar per profile, switch in one tap, overlay other profiles on the calendar (the selected profile wins on overlapping days).
 - **Backups**: export to `.json`, copy as text, internal backup storage, import with preview and merge/replace modes.

@@ -28,7 +28,7 @@
 <div class="pfbar" id="pf"></div>
 <nav class="tabs"><button data-t="cal" class="on">Календар</button><button data-t="sum">Підсумки</button><button data-t="tbl">Дні</button></nav>
 <main>
- <div class="nav"><button id="pv">‹</button><b id="mt"></b><button id="nx">›</button><button id="demo" class="sm">Демо-місяць</button></div>
+ <div class="nav"><button id="pv">‹</button><b id="mt"></b><button id="nx">›</button><button id="bnb" class="sm">🎁 Премії та додатки</button><button id="demo" class="sm">Демо-місяць</button></div>
  <section id="v-cal"><div class="grid" id="grid"></div><div id="ms" class="card"></div><div class="pal" id="pal"></div></section>
  <section id="v-sum" hidden><div id="sumc"></div></section>
  <section id="v-tbl" hidden><div class="card sc" id="tblc"></div></section>
@@ -51,8 +51,15 @@
 <div class="mo" id="ab" hidden><div class="md" style="max-width:420px">
  <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Календар змін</h2><button id="abx">✕</button></div>
  <p>Планування змін, підрахунок годин і зарплати з кількома профілями, темами та трьома мовами.</p>
- <p class="tag">Версія 0.3 · Ліцензія MIT · Дані зберігаються лише у вашому браузері.</p>
+ <p class="tag">Версія 0.4 · Ліцензія MIT · Дані зберігаються лише у вашому браузері.</p>
  <p class="tag">Код: github.com/YOUR-USER/shift-calendar</p>
+</div></div>
+<div class="mo" id="bn" hidden><div class="md">
+ <div style="display:flex;justify-content:space-between;align-items:center"><h2 id="bnh" style="margin:0"></h2><button id="bnx">✕</button></div>
+ <p class="tag">Тут задаються суми саме за цей місяць. Залиште поле порожнім, щоб діяла стандартна сума за правилом; 0 — у цьому місяці додатка немає.</p>
+ <h3>Додатки</h3><div class="sc" id="bnA"></div>
+ <h3>Одноразові премії</h3><div class="sc" id="bnB"></div>
+ <div class="row"><button class="sm" id="bnadd">+ премія</button></div>
 </div></div>
 <div class="mo" id="ed" hidden><div class="md" id="edc" style="max-width:380px"></div></div>
 

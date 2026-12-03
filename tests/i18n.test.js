@@ -38,6 +38,7 @@ function leftovers(d) { // Cyrillic text left in visible nodes / attributes
     $('bki').value = JSON.stringify({ app: 'other' }); $('bkr').click(); await check('backup foreign file');
     $('bki').value = JSON.stringify(ev('mkBackup("all")')); $('bkr').click(); await check('backup preview');
     $('bkx') && 0; $('bx').click();
+    ev("V.y=2026;V.m=10");$('bnb').click(); $('bnadd').click(); await check('month bonus modal'); $('bnx').click();
     $('aboutb').click(); await check('about'); $('abx').click();
     $('mnb').click(); await check('drawer');
     ok(bad.length === 0, `${lang}: no untranslated Ukrainian text anywhere (${bad.join(' || ') || 'clean'})`);
