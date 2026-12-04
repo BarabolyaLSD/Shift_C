@@ -15,19 +15,7 @@ window.I18N=(function(){
   const keys=Object.keys(map).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&'));
   re=new RegExp('(?<![\\p{L}\\p{N}])(?:'+keys.join('|')+')(?![\\p{L}\\p{N}])','gu');
  }
- const tr=s=>{
-  if(!map)return s;
-  let out=String(s);
-  // Replace longer source phrases first so a short key (e.g. "Закрити")
-  // can never leave the second half of a phrase untranslated.
-  const keys=Object.keys(map).sort((a,b)=>b.length-a.length);
-  for(const k of keys){
-   const escaped=k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-   const rx=new RegExp('(?<![\\\\p{L}\\\\p{N}])'+escaped+'(?![\\\\p{L}\\\\p{N}])','gu');
-   out=out.replace(rx,()=>map[k]);
-  }
-  return out;
-};
+ const tr=s=>re?String(s).replace(re,m=>map[m]):s;
  function run(){
   timer=0;if(!document.body)return;obs.disconnect();
   const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;

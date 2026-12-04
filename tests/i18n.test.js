@@ -60,7 +60,7 @@ function leftovers(d) { // Cyrillic text left in visible nodes / attributes
   // themes, styles, accent, menu
   const T = open({ lang: 'en' }), { $, d, ev, w } = T; await sleep(30); $('sv').click();
   const root = d.documentElement;
-  $('mnb').click(); ok(!$('drawer').hidden && !$('drbg').hidden, 'menu opens');
+  $('mnb').click(); ok(!$('menuPage').hidden, 'menu opens');
   ok($('swT').querySelectorAll('.th').length === 8 && $('swS').querySelectorAll('button').length === 4 && $('swL').querySelectorAll('button').length === 3, '8 themes, 4 styles, 3 languages offered');
   for (const id of ['light', 'dark', 'ocean', 'forest', 'sunset', 'midnight', 'contrast']) { $('swT').querySelector(`[data-th="${id}"]`).click(); if (root.dataset.skin !== id) ok(false, 'theme ' + id); }
   ok(root.dataset.skin === 'contrast', 'themes switch data-skin');
@@ -71,8 +71,8 @@ function leftovers(d) { // Cyrillic text left in visible nodes / attributes
   $('swA').querySelectorAll('.ac')[0].click(); ok(root.style.getPropertyValue('--ac') === '', 'accent reset');
   $('swT').querySelector('[data-th="ocean"]').click(); $('swS').querySelector('[data-st="soft"]').click();
   const ui = JSON.parse(w.localStorage.getItem('wcal3_ui')); ok(ui.theme === 'ocean' && ui.style === 'soft', 'appearance persisted');
-  $('drawer').querySelector('[data-t="sum"]').click(); ok($('drawer').hidden && !$('v-sum').hidden, 'menu item navigates and closes menu');
-  $('mnb').click(); $('drbg').click(); ok($('drawer').hidden, 'backdrop closes menu');
+  $('menuPage').querySelector('[data-t="sum"]').click(); ok($('menuPage').hidden && !$('v-sum').hidden, 'menu item navigates and closes menu');
+  $('mnb').click(); $('menuClose').click(); ok($('menuPage').hidden, 'close button closes menu');
   const T2 = open({ lang: null, pre: w2 => w2.localStorage.setItem('wcal3_ui', JSON.stringify({ theme: 'forest', style: 'flat' })) });
   await sleep(30); ok(T2.d.documentElement.dataset.skin === 'forest' && T2.d.documentElement.dataset.style === 'flat', 'saved appearance restored on load');
   ok(open({ lang: null }).ev('UI.lang') === 'en', 'default language follows browser (en-US → en)');
