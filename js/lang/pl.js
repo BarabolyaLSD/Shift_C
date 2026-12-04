@@ -1,10 +1,13 @@
 /* PL translations. Keys = Ukrainian source phrases (see js/i18n.js). */
 I18N.add('pl',{
+ "Деталі місяця": "Szczegóły miesiąca",
+ "Профіль і розрахунки": "Profile i obliczenia",
+ "Експорт та імпорт": "Eksport i import",
+ "Інформація": "Informacje",
  "Керування застосунком": "Zarządzanie aplikacją",
  "Розділи": "Sekcje",
  "Планування змін": "Planowanie zmian",
  "Години та зарплата": "Godziny i wynagrodzenie",
-
  "В": "W",
  "Н": "N",
  "Р": "R",
