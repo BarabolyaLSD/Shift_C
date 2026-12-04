@@ -1,5 +1,10 @@
 /* PL translations. Keys = Ukrainian source phrases (see js/i18n.js). */
 I18N.add('pl',{
+ "Керування застосунком": "Zarządzanie aplikacją",
+ "Розділи": "Sekcje",
+ "Планування змін": "Planowanie zmian",
+ "Години та зарплата": "Godziny i wynagrodzenie",
+
  "В": "W",
  "Н": "N",
  "Р": "R",
