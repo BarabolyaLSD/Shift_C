@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101827">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Shift Calendar">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <title>Календар змін</title>
@@ -12,22 +16,21 @@
 </head>
 <body>
 <header class="top"><button id="mnb" aria-label="Меню">☰</button><b>Календар змін</b><span class="sp"></span></header>
-<div class="dr-bg" id="drbg" hidden></div>
-<aside class="drawer" id="drawer" hidden aria-label="Меню">
- <div class="drh"><b>Календар змін</b><button id="drx" aria-label="Закрити">✕</button></div>
- <div class="drs">
-  <button class="dri" data-t="cal">🗓 Календар</button>
-  <button class="dri" data-t="sum">📊 Підсумки</button>
-  <button class="dri" data-t="tbl">📋 Дні</button>
-  <button class="dri" id="gear">⚙ Налаштування</button>
-  <button class="dri" id="bkb">💾 Резервні копії</button>
-  <button class="dri" id="aboutb">ℹ Про програму</button>
+<section class="menu-page" id="menuPage" hidden aria-label="Головне меню">
+ <header class="menu-head"><div class="menu-brand"><span class="brand-mark">SC</span><div><b>Shift Calendar</b><small>Керування застосунком</small></div></div><button id="menuClose" class="icon-btn" aria-label="Закрити меню">✕</button></header>
+ <div class="menu-content">
+  <h2>Розділи</h2><div class="menu-grid">
+   <button class="menu-tile" data-t="cal"><span>▦</span><b>Календар</b><small>Планування змін</small></button>
+   <button class="menu-tile" data-t="sum"><span>▤</span><b>Підсумки</b><small>Години та зарплата</small></button>
+   <button class="menu-tile" data-t="tbl"><span>☷</span><b>Дні</b><small>Деталі місяця</small></button>
+   <button class="menu-tile" id="gear"><span>⚙</span><b>Налаштування</b><small>Профіль і розрахунки</small></button>
+   <button class="menu-tile" id="bkb"><span>▣</span><b>Резервні копії</b><small>Експорт та імпорт</small></button>
+   <button class="menu-tile" id="aboutb"><span>ⓘ</span><b>Про програму</b><small>Інформація</small></button>
+  </div>
+  <section class="menu-section"><h2>Оформлення</h2><h4>Тема</h4><div class="sw" id="swT"></div><h4>Стиль</h4><div class="seg" id="swS"></div><h4>Акцентний колір</h4><div class="acs" id="swA"></div><h4>Мова</h4><div class="seg" id="swL"></div></section>
+  <p class="menu-foot">Shift Calendar · Ваші дані зберігаються на цьому пристрої</p>
  </div>
- <div class="drs"><h4>Тема</h4><div class="sw" id="swT"></div>
-  <h4>Стиль</h4><div class="seg" id="swS"></div>
-  <h4>Акцентний колір</h4><div class="acs" id="swA"></div>
-  <h4>Мова</h4><div class="seg" id="swL"></div></div>
-</aside>
+</section>
 <div class="pfbar" id="pf"></div>
 <nav class="tabs"><button data-t="cal" class="on">Календар</button><button data-t="sum">Підсумки</button><button data-t="tbl">Дні</button></nav>
 <main>

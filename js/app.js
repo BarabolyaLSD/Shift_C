@@ -158,7 +158,7 @@ function renderPf(){$('pf').innerHTML=Object.keys(ALL.profs).map(id=>{const p=AL
 $('pf').onclick=e=>{const b=e.target.closest('.pf');if(!b)return;
  if(b.id==='padd'){const n=Object.keys(ALL.profs).length,id='p'+Date.now().toString(36),o=DEF();o.id=id;o.name='Профіль '+(n+1);o.col=PC[n%PC.length];ALL.profs[id]=o;swp(id)}else swp(b.dataset.pid)};
 $('pf').onchange=e=>{const c=e.target.closest('input[data-show]');if(!c)return;const id=c.dataset.show;ALL.show=c.checked?[...new Set(ALL.show.concat(id))]:ALL.show.filter(x=>x!==id);save();renderCal()};
-$('gear').onclick=()=>openSet(false);
+$('gear').onclick=()=>{openMenu(false);openSet(false)};
 
 /* день */
 function openEd(d){const D=st.days[dk(V.y,V.m,d)]||{};
@@ -240,7 +240,7 @@ function applyImp(){const o=IMP,mode=$('bkmode').value;if(!o)return;
  V.brush=(st.shifts[0]||{}).id||'OFF';save();refresh();IMP=null;$('bkp').innerHTML='';renderBk();bmsg('Імпорт виконано.','ok')}
 function renderBk(){const a=bkGet();$('bkL').innerHTML=a.length?`<table>${a.map(b=>`<tr><td>${esc(b.n)}<br><span class="tag">${esc(SC[b.kind]||b.kind)} · ${Math.max(1,Math.round(b.sz/1024))} КБ</span></td><td class="n"><button class="sm" data-r="${esc(b.id)}">Відновити…</button> <button class="sm" data-f="${esc(b.id)}">Файл</button> <button class="sm" data-d="${esc(b.id)}">✕</button></td></tr>`).join('')}</table>`:'<span class="tag">Збережених копій ще немає.</span>'}
 function checkImp(){const r=parseBk($('bki').value.trim());if(r.err){$('bkp').innerHTML='';IMP=null;bmsg(r.err,'warn')}else{bmsg('');showImp(r.o)}}
-$('bkb').onclick=()=>{renderBk();bmsg('');$('bm').hidden=false};
+$('bkb').onclick=()=>{openMenu(false);renderBk();bmsg('');$('bm').hidden=false};
 $('bx').onclick=()=>$('bm').hidden=true;
 $('bkf').onclick=()=>{const k=$('bks').value;bkFile(JSON.stringify(mkBackup(k),null,1),bkName(k))};
 $('bkc').onclick=async()=>{const t=JSON.stringify(mkBackup($('bks').value));$('bko').hidden=false;$('bko').value=t;
@@ -288,18 +288,17 @@ function renderUi(){
  $('swS').innerHTML=STY.map(([id,n])=>`<button class="${UI.style===id?'on':''}" data-st="${id}">${n}</button>`).join('');
  $('swA').innerHTML=ACC.map(c=>`<button class="ac${c?'':' def'}${UI.acc===c?' on':''}" data-ac="${c}" style="--c:${c||'transparent'}" aria-label="${c||'default'}"></button>`).join('');
  $('swL').innerHTML=LANGS.map(([id,n])=>`<button class="${UI.lang===id?'on':''}" data-lg="${id}">${n}</button>`).join('')}
-function openDr(o){$('drawer').hidden=!o;$('drbg').hidden=!o;if(o){renderUi();dMark()}}
-function dMark(){document.querySelectorAll('.dri[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===V.tab))}
-$('mnb').onclick=()=>openDr(true);$('drx').onclick=$('drbg').onclick=()=>openDr(false);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){openDr(false);if(!$('bn').hidden)closeBn();['ed','bm','ab'].forEach(i=>$(i).hidden=true);if(st.setup)$('mo').hidden=true}});
-$('drawer').onclick=e=>{const t=e.target.closest('button');if(!t)return;
+function openMenu(o){$('menuPage').hidden=!o;if(o){renderUi();menuMark();$('menuPage').scrollTop=0}}
+function menuMark(){document.querySelectorAll('.menu-tile[data-t]').forEach(b=>b.classList.toggle('active',b.dataset.t===V.tab))}
+$('mnb').onclick=()=>openMenu(true);$('menuClose').onclick=()=>openMenu(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){openMenu(false);if(!$('bn').hidden)closeBn();['ed','bm','ab'].forEach(i=>$(i).hidden=true);if(st.setup)$('mo').hidden=true}});
+$('menuPage').onclick=e=>{const t=e.target.closest('button');if(!t)return;
  if(t.dataset.th){UI.theme=t.dataset.th;applyUi();renderUi();return}
  if(t.dataset.st){UI.style=t.dataset.st;applyUi();renderUi();return}
  if(t.dataset.ac!==undefined){UI.acc=t.dataset.ac;applyUi();renderUi();return}
  if(t.dataset.lg){UI.lang=t.dataset.lg;applyUi();renderUi();refresh();if(!$('mo').hidden)renderSet();if(!$('bm').hidden)renderBk();if(!$('bn').hidden)renderBn();return}
- if(t.dataset.t){document.querySelector('.tabs button[data-t="'+t.dataset.t+'"]').click();openDr(false);return}
- if(t.classList.contains('dri'))openDr(false)};
-$('aboutb').onclick=()=>$('ab').hidden=false;$('abx').onclick=()=>$('ab').hidden=true;
+ if(t.dataset.t){document.querySelector('.tabs button[data-t="'+t.dataset.t+'"]').click();openMenu(false);return}};
+$('aboutb').onclick=()=>{openMenu(false);$('ab').hidden=false};$('abx').onclick=()=>$('ab').hidden=true;
 applyUi();
 
 refresh();if(!st.setup)openSet(true);

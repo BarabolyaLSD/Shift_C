@@ -63,3 +63,12 @@ Aplikacja webowa bez zależności do planowania zmian i liczenia wynagrodzenia: 
 ## License
 
 MIT
+
+
+## Mobile interface update (0.5.0)
+
+- Android-first responsive layout with safe-area spacing and touch-sized controls.
+- Full-screen app menu with dedicated navigation, settings, theme, accent and language controls.
+- Full-screen mobile editing panels to prevent forms from exceeding the viewport.
+- Responsive calendar cells, horizontally scrollable data tables, and reduced-motion support.
+- Subtle transitions and interaction feedback.
