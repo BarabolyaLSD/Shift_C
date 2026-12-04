@@ -1,5 +1,9 @@
 /* EN translations. Keys = Ukrainian source phrases (see js/i18n.js). */
 I18N.add('en',{
+ "Оформлення": "Appearance",
+ "Shift Calendar · Ваші дані зберігаються на цьому пристрої": "Shift Calendar · Your data is stored on this device",
+ "Головне меню": "Main menu",
+ "Закрити меню": "Close menu",
  "Деталі місяця": "Month details",
  "Профіль і розрахунки": "Profiles and calculations",
  "Експорт та імпорт": "Export and import",
